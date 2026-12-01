@@ -1,6 +1,6 @@
 # Changelog & upgrading
 
-## v2.1.0 (unreleased) <Badge type="tip" text="next" />
+## v2.1.0 (2026-12-01) <Badge type="tip" text="latest" />
 
 A rewrite of how tabs are rendered. Fields are no longer moved around in the page: the add-on reads Statamic's field list and shows or hides fields in place. Tabs appear instantly on load, and the class of bugs caused by moving fields is gone. Blueprints need no changes.
 
