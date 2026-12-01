@@ -50,6 +50,10 @@ A few things look or behave slightly differently:
 
 2.x requires Statamic 6. Tab field configs from 1.x are compatible. Upgrade Statamic first, then require `^2.1`. For Statamic 3, 4 and 5, stay on the [`1.x` branch](https://github.com/eminos/statamic-tabs/tree/1.x).
 
+## v2.0.1 (2026-01-20)
+
+- Fix tabs hidden by a condition still showing in the tab bar.
+
 ## v2.0.0 (2026-01-19)
 
 - Statamic 6 support (Vue 3).

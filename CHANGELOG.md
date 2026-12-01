@@ -31,6 +31,10 @@ A rewrite of how tabs are rendered. Fields are no longer moved around in the pag
 - Fields inside a tab keep Statamic's normal grid layout and widths
 - The add-on's internal markup changed: the old `.main-tab`, `.tabpanel`, `.super-invisible` classes and `#tab-content-…` panels no longer exist. Only relevant if you wrote custom CSS or JavaScript against them
 
+## v2.0.1 (2026-01-20)
+
+- Fix tabs hidden by a condition still showing in the tab bar
+
 ## v2.0.0 (2026-01-19)
 
 - Statamic 6 support (Vue 3)
