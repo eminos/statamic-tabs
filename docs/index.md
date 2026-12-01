@@ -17,7 +17,7 @@ hero:
       link: /guide/getting-started
     - theme: alt
       text: ▶ See it in action
-      link: '#only-the-form-changes'
+      link: '#watch-video'
     - theme: alt
       text: Tab rows & nesting
       link: /guide/tab-rows
