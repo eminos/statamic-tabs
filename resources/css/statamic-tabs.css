@@ -7,8 +7,13 @@
     display: none !important;
 }
 
-/* A tab field renders its own label and instructions inside the tab bar. */
-[data-st-tabs-tab] > [data-ui-field-header] {
+/* A tab field renders its own label and instructions inside the tab bar, so hide the field's own:
+   - the header (Statamic 6.21+ marks it with data-ui-field-header),
+   - the unmarked header wrapper of Statamic 6.0-6.20, which contains data-ui-field-header/-text,
+   - instructions set to show below the field. */
+[data-st-tabs-tab] > [data-ui-field-header],
+[data-st-tabs-tab] > div:has(> [data-ui-field-header], > [data-ui-field-text]),
+[data-st-tabs-tab] > div:has(> [data-ui-description]) {
     display: none !important;
 }
 
