@@ -1,2 +1,5 @@
 node_modules
 vendor
+docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist

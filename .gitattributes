@@ -1,0 +1,7 @@
+# Keep the Composer package lean: these are only needed to develop the add-on,
+# not to run it. Packagist builds the dist archive with these paths excluded.
+/.github                export-ignore
+/docs                   export-ignore
+/video                  export-ignore
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
