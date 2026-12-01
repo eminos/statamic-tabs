@@ -43,26 +43,24 @@ class TabFieldtype extends Fieldtype
     protected function configFieldItems(): array
     {
         $configFieldItems = [
+            'tab_new_row' => [
+                'display' => 'Start a new tab row',
+                'instructions' => 'Start a new row of tabs here instead of continuing the previous one. Useful as the first tab of an imported fieldset.',
+                'type' => 'toggle',
+                'width' => 50,
+            ],
+            'tab_nested' => [
+                'display' => 'Nested tab',
+                'instructions' => 'Show this tab in a nested row inside the preceding tab. The next tab that isn\'t nested continues the outer row.',
+                'type' => 'toggle',
+                'width' => 50,
+            ],
             'tab_icon' => [
                 'display' => 'Tab Icon',
                 'instructions' => 'The icon to display for this tab.',
                 'type' => 'icon',
-                'width' => 50
+                'width' => 50,
             ],
-        ];
-
-        $configFieldItems['tab_new_row'] = [
-            'display' => 'Start a new tab row',
-            'instructions' => 'Start a new row of tabs here instead of continuing the previous one. Useful as the first tab of an imported fieldset.',
-            'type' => 'toggle',
-            'width' => 50,
-        ];
-
-        $configFieldItems['tab_nested'] = [
-            'display' => 'Nested tab',
-            'instructions' => 'Show this tab in a nested row inside the preceding tab. The next tab that isn\'t nested continues the outer row.',
-            'type' => 'toggle',
-            'width' => 50,
         ];
 
         if (class_exists('StatamicIconify\Fieldtypes\IconifyFieldtype')) {
@@ -70,7 +68,7 @@ class TabFieldtype extends Fieldtype
                 'display' => 'Tab Iconify Icon',
                 'instructions' => 'The icon to display for this tab. If set, this will override the "Tab Icon" field.',
                 'type' => 'iconify',
-                'width' => 50
+                'width' => 50,
             ];
         }
 
