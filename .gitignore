@@ -1,5 +1,9 @@
 node_modules
 vendor
+dist/vite.hot
 docs/node_modules
 docs/.vitepress/cache
 docs/.vitepress/dist
+
+# Promo video and its sources (kept local, not published)
+/video/
