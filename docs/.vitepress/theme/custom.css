@@ -667,11 +667,39 @@ body {
 
 .VPHero .actions {
   padding-top: 32px !important;
-  gap: 8px 4px;
 }
 
-.VPHero .action {
-  padding: 6px 10px 6px 0 !important;
+/* Four actions as a tidy 2×2 grid of equal-width buttons (they wrapped unevenly as a row). */
+@media (min-width: 640px) {
+  .VPHero .actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    max-width: 460px;
+  }
+
+  .VPHero .action {
+    padding: 0 !important;
+  }
+
+  .VPHero .action .VPButton {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Centred hero (below 960px): centre the grid too. */
+@media (min-width: 640px) and (max-width: 959px) {
+  .VPHero .actions {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .VPHero .action {
+    padding: 6px !important;
+  }
 }
 
 /* Hero screenshot as a card, not a floating logo. */
