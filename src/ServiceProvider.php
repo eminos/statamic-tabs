@@ -4,11 +4,13 @@ namespace Eminos\StatamicTabs;
 
 use Statamic\Providers\AddonServiceProvider;
 use Eminos\StatamicTabs\Fieldtypes\TabFieldtype;
+use Eminos\StatamicTabs\Fieldtypes\TabsEndFieldtype;
  
 class ServiceProvider extends AddonServiceProvider
 {
     protected $fieldtypes = [
         TabFieldtype::class,
+        TabsEndFieldtype::class,
     ];
 
     protected $vite = [

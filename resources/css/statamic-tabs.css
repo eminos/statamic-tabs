@@ -2,20 +2,30 @@
 
 @source "../js";
 
-.super-invisible {
-    visibility: hidden;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
+/* Fields of inactive tabs, and tab fields that don't render the tab bar. */
+[data-st-tabs-hidden] {
+    display: none !important;
 }
 
-/* If we hide the label, also remove the wrapper spacing (Tailwind's `mb-1.5`). */
-div[data-ui-field-text]:has(> label[data-ui-label].super-invisible) {
-    margin-bottom: 0 !important;
+/* A tab field renders its own label and instructions inside the tab bar. */
+[data-st-tabs-tab] > [data-ui-field-header] {
+    display: none !important;
 }
 
-.tabpanel > .help-block {
-    margin-top: 0 !important;
+[data-st-tabs-host] {
+    gap: 0 !important;
+}
+
+.st-tabs-instructions {
+    margin-top: 0.75rem;
+}
+
+/* "Tabs end" markers never show anything in the publish form. */
+.publish-fields > .tabs_end-fieldtype {
+    display: none !important;
+}
+
+/* No indicator slide when a tab bar re-appears (e.g. a nested row whose parent tab gets selected). */
+.st-tabs:not([data-st-tabs-animate]) [data-ui-tabs-indicator] {
+    transition: none !important;
 }

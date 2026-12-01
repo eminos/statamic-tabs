@@ -51,6 +51,20 @@ class TabFieldtype extends Fieldtype
             ],
         ];
 
+        $configFieldItems['tab_new_row'] = [
+            'display' => 'Start a new tab row',
+            'instructions' => 'Start a new row of tabs here instead of continuing the previous one. Useful as the first tab of an imported fieldset.',
+            'type' => 'toggle',
+            'width' => 50,
+        ];
+
+        $configFieldItems['tab_nested'] = [
+            'display' => 'Nested tab',
+            'instructions' => 'Show this tab in a nested row inside the preceding tab. The next tab that isn\'t nested continues the outer row.',
+            'type' => 'toggle',
+            'width' => 50,
+        ];
+
         if (class_exists('StatamicIconify\Fieldtypes\IconifyFieldtype')) {
             $configFieldItems['tab_iconify_icon'] = [
                 'display' => 'Tab Iconify Icon',
