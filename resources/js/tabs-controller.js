@@ -90,6 +90,28 @@ class TabsController {
         this.observer.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-ui-field-has-errors'] });
     }
 
+    // Fields in a tab that's hidden by its conditions are still validated by Statamic. When one of them has
+    // an error, nobody can see it, so name the field and the tab in a toast next to Statamic's own.
+    reportHiddenErrors(entries, memberHasErrors) {
+        const label = (el) => el.querySelector('label[data-ui-label]')?.innerText.trim().split('\n')[0].replace(/\s*\*$/, '');
+        const found = entries
+            .filter((e) => e.hidden)
+            .map((e) => ({ tab: e.config.display || e.handle, fields: e.members.filter(memberHasErrors).map(label).filter(Boolean) }))
+            .filter((e) => e.fields.length);
+
+        const signature = JSON.stringify(found);
+        if (signature === this.hiddenErrors) return;
+        this.hiddenErrors = signature;
+        if (!found.length) return;
+
+        const t = (text, replacements) => (window.__ ? window.__(text, replacements) : text.replace(/:(\w+)/g, (_, k) => replacements[k]));
+        const message = found
+            .map(({ tab, fields }) => t('Hidden tab ":tab" contains errors: :fields', { tab: t(tab, {}), fields: fields.join(', ') }))
+            .join(' · ');
+
+        window.Statamic?.$toast?.error(message, { duration: 10000 });
+    }
+
     destroy() {
         this.observer.disconnect();
         this.listObserver.disconnect();
@@ -192,6 +214,8 @@ class TabsController {
         const memberHasErrors = (m) => hasErrors(m) || !!m.querySelector('[data-ui-field-has-errors]');
         const entryHasErrors = (entry) =>
             entry.members.some(memberHasErrors) || entries.some((e) => e.group.parent === entry && entryHasErrors(e));
+
+        this.reportHiddenErrors(entries, memberHasErrors);
 
         // Apply visibility.
         for (const el of children) {

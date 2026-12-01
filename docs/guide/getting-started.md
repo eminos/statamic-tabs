@@ -19,7 +19,7 @@ Some typical uses:
 | | Version |
 | --- | --- |
 | PHP | 8.3 or newer |
-| Statamic | 6 (any 6.x release; 6.34+ for [different blueprints per localization](./where-tabs-work#multisite)) |
+| Statamic | 6 |
 
 | Statamic version | Add-on version | Branch |
 | --- | --- | --- |

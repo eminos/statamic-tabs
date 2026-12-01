@@ -31,7 +31,7 @@ Grids in **table** mode can't have tabs: every field is a column. The tab column
 
 Look for a red tab with a dot: the error is in a field of that tab, see [Validation errors](../guide/conditions-and-validation#validation-errors).
 
-If no tab is red, the field may be in a tab that is **hidden by a condition**. A tab's condition hides its fields only from view, so they're still validated. Give required fields in a conditional tab the same condition as the tab.
+If no tab is red, the field is in a tab that is **hidden by a condition**: a second error toast names the field and the hidden tab. A tab's condition hides its fields only from view, so they're still validated. Give required fields in a conditional tab the same condition as the tab.
 
 ## The tab bar shows, but the fields are in the wrong tab
 

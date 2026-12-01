@@ -93,7 +93,7 @@ Global set blueprints work like entry blueprints.
 Tabs follow the site you're editing:
 
 - Switching between localizations keeps the tabs intact, and the selected tab is remembered per localization.
-- A localization can use a **different blueprint** than its origin, with different tabs. This needs Statamic 6.34 or newer: older versions don't re-render the form when the blueprint changes.
+- A localization can use a **different blueprint** than its origin, with different tabs.
 - Tab labels are passed through Statamic's translator, so you can translate them in your `lang/*.json` files like other strings.
 - Fields that aren't localizable are shown read-only inside their tab, as usual.
 

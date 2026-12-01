@@ -12,6 +12,7 @@ A rewrite of how tabs are rendered. Fields are no longer moved around in the pag
 - **Nested tabs**: "Nested tab" puts a row of tabs inside the preceding tab ([#5](https://github.com/eminos/statamic-tabs/issues/5))
 - **Tabs End** fieldtype: ends the current tab row so the fields after it aren't added to the last tab, with an "End all tab rows (including nested)" option
 - Tabs that contain fields with validation errors are marked, including inside Replicator and Bard sets
+- When a field in a tab hidden by its conditions has an error, an extra error toast names the field and the tab
 - The selected tab is kept when opening Live Preview, per localization, and follows Bard and Replicator sets when they're reordered
 
 **Fixed**
@@ -27,7 +28,6 @@ A rewrite of how tabs are rendered. Fields are no longer moved around in the pag
 
 **Changed**
 
-- Works on every Statamic 6 release. Two things depend on fixes in Statamic itself: dragging Bard sets needs Statamic 6.6+, and different blueprints per localization need Statamic 6.34+
 - Fields inside a tab keep Statamic's normal grid layout and widths
 - The add-on's internal markup changed: the old `.main-tab`, `.tabpanel`, `.super-invisible` classes and `#tab-content-…` panels no longer exist. Only relevant if you wrote custom CSS or JavaScript against them
 

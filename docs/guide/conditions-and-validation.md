@@ -55,7 +55,7 @@ When the condition passes again, the tab comes back.
 Conditions on the individual fields inside a tab work as usual, including *reserve space when hidden*.
 
 ::: warning A tab's condition only hides its fields from view
-The tab's condition is not copied to the fields inside it. Statamic still treats those fields as visible: their values are saved and **validated** as usual. If a field in a conditional tab is required, give the field the same condition, so a hidden tab can't block saving with an error nobody can see.
+The tab's condition is not copied to the fields inside it. Statamic still treats those fields as visible: their values are saved and **validated** as usual. If a field in a hidden tab has an error, the save fails and an extra toast names the field and the hidden tab, next to Statamic's own error toast. To avoid it, give required fields in a conditional tab the same condition as the tab.
 :::
 
 ## Validation errors
